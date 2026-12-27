@@ -12,7 +12,7 @@ series = []
 +++
 I created a 16 bit harvard architecture CPU in the "game" [Logic World](https://logic.world/)! I call it the zcpu_v0 architecture! 
 
-![zcpu in all it's messy glory](/pictures/logic-world-cpu/big-picture.png)
+![zcpu in all it's messy glory](/pictures/logic-world-cpu/big-picture.webp)
 
 I've been interested for a while in learning the lower level side of software and hardware, and you can't get much lower than logic gates. I played another game, [Turing Complete](https://turingcomplete.game/), up through around the midpoint of the campaign to learn some of the cpu hardware basics in a guided way. At that point Turing Complete had gotten up to a working 8bit cpu. I was ready to jump into 16 bits on my own, and popped over to Logic World.
 
@@ -59,7 +59,7 @@ There is one main bus input/output to the register file. Both an output and inpu
 There is also a separate output port and selector for the RAM address line, independent of the main bus i/o.
 
 
-![register-file](/pictures/logic-world-cpu/register-file1.png)
+![register-file](/pictures/logic-world-cpu/register-file1.webp)
 
 The green panels on the bottom of the register file are decoders for:
 - output register
@@ -83,7 +83,7 @@ There is also control logic to allow the following
 
 These together help implement control flow - program jumps, and function calls.
 
-![PC block pic](/pictures/logic-world-cpu/PC-1.png)
+![PC block pic](/pictures/logic-world-cpu/PC-1.webp)
 
 That's the main bus on the right side. The PC register is the two green rows of latch blocks, forming a flip-flop. 
 
@@ -102,7 +102,7 @@ A few status bits based on the result of the last ALU operation are stored in a 
 
 The alu status bits can be used for conditional jumps, like a jump if result was zero.
 
-![alu pic](/pictures/logic-world-cpu/alu-1.png)
+![alu pic](/pictures/logic-world-cpu/alu-1.webp)
 
 On the left side is the 16bit adder, split over 2 levels. The components on the right side are the bitwise operations.
 
@@ -117,7 +117,7 @@ The difficulty with the decoder was keeping track of all of the various control 
 
 But this is also the component that brings it all together and turns a bunch of logic gates into a programmable machine!
 
-![decoder pic](/pictures/logic-world-cpu/decoder-1.png)
+![decoder pic](/pictures/logic-world-cpu/decoder-1.webp)
 
 The instruction word comes in at the top. On the right side are some of the control lines and register selectors. The bottom is the jmp decode.
 
@@ -129,13 +129,13 @@ I didn't want to go the microcode ROM route - since we already know ROM programm
 
 The ROM (read only memory) holds the computer program memory. Each CPU instruction is input into the ROM before the computer starts. Then each cycle, an instruction is ready out into the instruction bus and into the instruction decoder to be executed.
 
-![ROM Close Front](/pictures/logic-world-cpu/rom-2.png)
+![ROM Close Front](/pictures/logic-world-cpu/rom-2.webp)
 
 The ROM is built up of panels of 16, 16bit instruction words. The ROM blocks are just individual bit switches.. for every single bit. Programming the ROM means flipping each bit switch to input the required 16 bit CPU instruction, for each instruction. It is a painfully slow and error prone process. I imagine it's not too far off of the punch-card programming days. I'm sure glad we don't have to do that anymore!
 
 The total ROM is 32 panels deep, providing 512 total words of program memory - so 512 instructions.
 
-![ROM zoomed out](/pictures/logic-world-cpu/rom-3.png)
+![ROM zoomed out](/pictures/logic-world-cpu/rom-3.webp)
 
 While this isn't much program memory, and I could technically fill the whole 16 bit address space, it's still way, way more than I'm going to program by hand!
 
@@ -156,7 +156,7 @@ Ram stores or loads data from the main data bus. A load/store instruction select
 
 I went with 32 word ram planes with a 5 bit decoder to select the word per plane - and made them green because it really starts to look like a circuit board. Total is 16 planes for 512 words of ram (or 1024 bytes).
 
-![ram](/pictures/logic-world-cpu/ram-3.png)
+![ram](/pictures/logic-world-cpu/ram-3.webp)
 
 
 
