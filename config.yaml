@@ -93,6 +93,9 @@ params:
     - name: rss
       title: RSS
       url: "https://rosenbez.com/index.xml"
+    - name: email
+      title: email me
+      url: mailto:hello@rosenbez.com
 
 #  editPost:
 #    URL: "https://github.com/adityatelange/hugo-PaperMod/tree/exampleSite/content"
